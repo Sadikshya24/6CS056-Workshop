@@ -3,17 +3,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Course extends Model
 {
-    protected $fillable = [
-        'name',
-        'description',
-        'duration',
-        'fee',
-        'difficulty',
-        'is_active',
-    ];
+   protected $fillable = [
+    'name',
+    'description',
+    'duration',
+    'fee',
+    'difficulty',
+    'is_active',
+    'user_id',
+];
 
     protected function casts(): array
     {
@@ -22,4 +25,8 @@ class Course extends Model
             'fee' => 'decimal:2',
         ];
     }
+    public function user(): BelongsTo
+{
+    return $this->belongsTo(User::class);
+}
 }
