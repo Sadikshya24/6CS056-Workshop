@@ -1,3 +1,4 @@
+
 <x-layouts.app title="Courses">
 
     <h1>Courses</h1>
